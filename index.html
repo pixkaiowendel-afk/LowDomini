@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppVibe | A Tua Loja de Apps</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            transition
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação -->
+    <nav class="glass-nav sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-indigo-600 p-2 rounded-lg">
+                        <i class="fas fa-rocket text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-900 tracking-tight">AppVibe</span>
+                </div>
+                
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <input type="text" id="searchInput" placeholder="Pesquisar apps..." 
+                               class="w-full bg-gray-100 border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="text-gray-600 hover:text-indigo-600 font-medium">Entrar</button>
+                    <button class="bg-indigo-600 text-white px-5 py-2 rounded-full font-medium hover:bg-indigo-700 transition">Registar</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Secção Hero -->
+    <header class="relative overflow-hidden bg-white pt-16 pb-24 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+                    Descobre a tua próxima <span class="text-indigo-600">app favorita</span>.
+                </h1>
+                <p class="text-xl text-gray-500 max-w-2xl mx-auto mb-10">
+                    Milhares de aplicações verificadas e seguras para levar a tua produtividade e entretenimento ao próximo nível.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="filterCategory('todos')" class="category-btn active bg-indigo-600 text-white px-6 py-2 rounded-full shadow-md">Todos</button>
+                    <button onclick="filterCategory('jogos')" class="category-btn bg-white text-gray-600 border border-gray-200 px-6 py-2 rounded-full hover:border-indigo-400 transition">Jogos</button>
+                    <button onclick="filterCategory('produtividade')" class="category-btn bg-white text-gray-600 border border-gray-200 px-6 py-2 rounded-full hover:border-indigo-400 transition">Produtividade</button>
+                    <button onclick="filterCategory('estilo-de-vida')" class="category-btn bg-white text-gray-600 border border-gray-200 px-6 py-2 rounded-full hover:border-indigo-400 transition">Estilo de Vida</button>
+                </div>
+            </div>
+        </div>
+        <!-- Elementos decorativos -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-10 pointer-events-none">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+                <circle cx="10" cy="20" r="5" fill="#4f46e5" />
+                <circle cx="90" cy="80" r="8" fill="#4f46e5" />
+                <circle cx="80" cy="10" r="3" fill="#4f46e5" />
+            </svg>
+        </div>
+    </header>
+
+    <!-- Grid de Apps -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div id="appGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- As apps serão inseridas aqui pelo JS -->
+        </div>
+        
+        <div id="noResults" class="hidden text-center py-20">
+            <i class="fas fa-search-minus text-5xl text-gray-300 mb-4"></i>
+            <h3 class="text-xl font-medium text-gray-600">Nenhuma app encontrada</h3>
+            <p class="text-gray-400">Tenta uma pesquisa diferente ou outra categoria.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fas fa-rocket text-indigo-400 text-xl"></i>
+                    <span class="text-2xl font-bold tracking-tight">AppVibe</span>
+                </div>
+                <p class="text-gray-400 max-w-sm">
+                    A plataforma líder para distribuição de aplicações mobile e desktop com segurança garantida.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Suporte</h4>
+                <ul class="text-gray-400 space-y-2">
+                    <li><a href="#" class="hover:text-white">Central de Ajuda</a></li>
+                    <li><a href="#" class="hover:text-white">Termos de Serviço</a></li>
+                    <li><a href="#" class="hover:text-white">Privacidade</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Newsletter</h4>
+                <div class="flex">
+                    <input type="email" placeholder="O teu email" class="bg-gray-800 border-none rounded-l-lg px-4 py-2 w-full focus:ring-1 focus:ring-indigo-500">
+                    <button class="bg-indigo-600 px-4 py-2 rounded-r-lg hover:bg-indigo-700 transition">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+            &copy; 2024 AppVibe. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Dados das Aplicações
+        const apps = [
+            { id: 1, name: "Nebula Editor", category: "produtividade", rating: 4.8, reviews: "12k", price: "Grátis", icon: "🎨", color: "bg-purple-100", textColor: "text-purple-600", description: "Editor de fotos avançado com IA." },
+            { id: 2, name: "Cyber Rush", category: "jogos", rating: 4.5, reviews: "85k", price: "Grátis", icon: "🎮", color: "bg-blue-100", textColor: "text-blue-600", description: "O runner infinito mais rápido do ano." },
+            { id: 3, name: "Zen Mind", category: "estilo-de-vida", rating: 4.9, reviews: "4k", price: "2.99€", icon: "🧘", color: "bg-green-100", textColor: "text-green-600", description: "Meditação e sons relaxantes para dormir." },
+            { id: 4, name: "TaskMaster Pro", category: "produtividade", rating: 4.7, reviews: "23k", price: "Grátis", icon: "📅", color: "bg-orange-100", textColor: "text-orange-600", description: "Gestão de tarefas e calendários partilhados." },
+            { id: 5, name: "Pixel Quest", category: "jogos", rating: 4.2, reviews: "15k", price: "Grátis", icon: "⚔️", color: "bg-red-100", textColor: "text-red-600", description: "RPG de fantasia em estilo retro pixel art." },
+            { id: 6, name: "FitPulse", category: "estilo-de-vida", rating: 4.6, reviews: "9k", price: "Grátis", icon: "🏃", color: "bg-yellow-100", textColor: "text-yellow-600", description: "Treinos diários e contador de calorias." },
+            { id: 7, name: "Code Studio", category: "produtividade", rating: 4.8, reviews: "31k", price: "9.99€", icon: "💻", color: "bg-indigo-100", textColor: "text-indigo-600", description: "Escreve código em qualquer lugar com sintaxe." },
+            { id: 8, name: "Space Out", category: "jogos", rating: 4.4, reviews: "50k", price: "Grátis", icon: "🚀", color: "bg-cyan-100", textColor: "text-cyan-600", description: "Exploração espacial e combate tático." },
+        ];
+
+        const appGrid = document.getElementById('appGrid');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+
+        function renderApps(filteredApps) {
+            appGrid.innerHTML = '';
+            
+            if (filteredApps.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+
+            filteredApps.forEach(app => {
+                const card = document.createElement('div');
+                card.className = 'app-card bg-white p-6 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl';
+                card.innerHTML = `
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-16 h-16 ${app.color} flex items-center justify-center text-3xl rounded-2xl shadow-inner">
+                            ${app.icon}
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-gray-900 text-lg leading-tight">${app.name}</h3>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider">${app.category}</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-2 h-10">
+                        ${app.description}
+                    </p>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-1 text-yellow-500 text-sm">
+                            <i class="fas fa-star"></i>
+                            <span class="font-bold text-gray-700">${app.rating}</span>
+                            <span class="text-gray-400 text-xs">(${app.reviews})</span>
+                        </div>
+                        <span class="font-bold text-indigo-600">${app.price}</span>
+                    </div>
+                    <button onclick="handleDownload('${app.name}')" class="w-full bg-gray-50 text-indigo-600 font-semibold py-3 rounded-2xl hover:bg-indigo-600 hover:text-white transition-colors duration-300 flex items-center justify-center gap-2">
+                        <i class="fas fa-download text-sm"></i> Obter
+                    </button>
+                `;
+                appGrid.appendChild(card);
+            });
+        }
+
+        function filterCategory(category) {
+            // Update buttons UI
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-gray-600', 'border-gray-200');
+            });
+            event.target.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+            event.target.classList.remove('bg-white', 'text-gray-600', 'border-gray-200');
+
+            if (category === 'todos') {
+                renderApps(apps);
+            } else {
+                const filtered = apps.filter(app => app.category === category);
+                renderApps(filtered);
+            }
+        }
+
+        function handleDownload(appName) {
+            const btn = event.currentTarget;
+            const originalContent = btn.innerHTML;
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> A preparar...';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> Concluído';
+                btn.classList.remove('text-indigo-600');
+                btn.classList.add('bg-green-500', 'text-white');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.add('text-indigo-600');
+                    btn.classList.remove('bg-green-500', 'text-white');
+                    btn.disabled = false;
+                }, 2000);
+            }, 1500);
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = apps.filter(app => 
+                app.name.toLowerCase().includes(term) || 
+                app.description.toLowerCase().includes(term)
+            );
+            renderApps(filtered);
+        });
+
+        // Inicializar com todas as apps
+        window.onload = () => renderApps(apps);
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppVibe | A Tua Loja de Apps</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação -->
+    <nav class="glass-nav sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-indigo-600 p-2 rounded-lg">
+                        <i class="fas fa-rocket text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-900 tracking-tight">AppVibe</span>
+                </div>
+                
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <input type="text" id="searchInput" placeholder="Pesquisar apps..." 
+                               class="w-full bg-gray-100 border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="text-gray-600 hover:text-indigo-600 font-medium">Entrar</button>
+                    <button class="bg-indigo-600 text-white px-5 py-2 rounded-full font-medium hover:bg-indigo-700 transition">Registar</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Secção Hero -->
+    <header class="relative overflow-hidden bg-white pt-16 pb-24 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+                    Descobre a tua próxima <span class="text-indigo-600">app favorita</span>.
+                </h1>
+                <p class="text-xl text-gray-500 max-w-2xl mx-auto mb-10">
+                    Milhares de aplicações verificadas e seguras para levar a tua produtividade e entretenimento ao próximo nível.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="filterCategory('todos')" class="category-btn active bg-indigo-600 text-white px-6 py-2 rounded-full shadow-md">Todos</button>
+                    <button onclick="filterCategory('jogos')" class="category-btn bg-white text-gray-600 border border-gray-200 px-6 py-2 rounded-full hover:border-indigo-400 transition">Jogos</button>
+                    <button onclick="filterCategory('produtividade')" class="category-btn bg-white text-gray-600 border border-gray-200 px-6 py-2 rounded-full hover:border-indigo-400 transition">Produtividade</button>
+                    <button onclick="filterCategory('estilo-de-vida')" class="category-btn bg-white text-gray-600 border border-gray-200 px-6 py-2 rounded-full hover:border-indigo-400 transition">Estilo de Vida</button>
+                </div>
+            </div>
+        </div>
+        <!-- Elementos decorativos -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-10 pointer-events-none">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+                <circle cx="10" cy="20" r="5" fill="#4f46e5" />
+                <circle cx="90" cy="80" r="8" fill="#4f46e5" />
+                <circle cx="80" cy="10" r="3" fill="#4f46e5" />
+            </svg>
+        </div>
+    </header>
+
+    <!-- Grid de Apps -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div id="appGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- As apps serão inseridas aqui pelo JS -->
+        </div>
+        
+        <div id="noResults" class="hidden text-center py-20">
+            <i class="fas fa-search-minus text-5xl text-gray-300 mb-4"></i>
+            <h3 class="text-xl font-medium text-gray-600">Nenhuma app encontrada</h3>
+            <p class="text-gray-400">Tenta uma pesquisa diferente ou outra categoria.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fas fa-rocket text-indigo-400 text-xl"></i>
+                    <span class="text-2xl font-bold tracking-tight">AppVibe</span>
+                </div>
+                <p class="text-gray-400 max-w-sm">
+                    A plataforma líder para distribuição de aplicações mobile e desktop com segurança garantida.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Suporte</h4>
+                <ul class="text-gray-400 space-y-2">
+                    <li><a href="#" class="hover:text-white">Central de Ajuda</a></li>
+                    <li><a href="#" class="hover:text-white">Termos de Serviço</a></li>
+                    <li><a href="#" class="hover:text-white">Privacidade</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Newsletter</h4>
+                <div class="flex">
+                    <input type="email" placeholder="O teu email" class="bg-gray-800 border-none rounded-l-lg px-4 py-2 w-full focus:ring-1 focus:ring-indigo-500">
+                    <button class="bg-indigo-600 px-4 py-2 rounded-r-lg hover:bg-indigo-700 transition">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+            &copy; 2024 AppVibe. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Dados das Aplicações
+        const apps = [
+            { id: 1, name: "Nebula Editor", category: "produtividade", rating: 4.8, reviews: "12k", price: "Grátis", icon: "🎨", color: "bg-purple-100", textColor: "text-purple-600", description: "Editor de fotos avançado com IA." },
+            { id: 2, name: "Cyber Rush", category: "jogos", rating: 4.5, reviews: "85k", price: "Grátis", icon: "🎮", color: "bg-blue-100", textColor: "text-blue-600", description: "O runner infinito mais rápido do ano." },
+            { id: 3, name: "Zen Mind", category: "estilo-de-vida", rating: 4.9, reviews: "4k", price: "2.99€", icon: "🧘", color: "bg-green-100", textColor: "text-green-600", description: "Meditação e sons relaxantes para dormir." },
+            { id: 4, name: "TaskMaster Pro", category: "produtividade", rating: 4.7, reviews: "23k", price: "Grátis", icon: "📅", color: "bg-orange-100", textColor: "text-orange-600", description: "Gestão de tarefas e calendários partilhados." },
+            { id: 5, name: "Pixel Quest", category: "jogos", rating: 4.2, reviews: "15k", price: "Grátis", icon: "⚔️", color: "bg-red-100", textColor: "text-red-600", description: "RPG de fantasia em estilo retro pixel art." },
+            { id: 6, name: "FitPulse", category: "estilo-de-vida", rating: 4.6, reviews: "9k", price: "Grátis", icon: "🏃", color: "bg-yellow-100", textColor: "text-yellow-600", description: "Treinos diários e contador de calorias." },
+            { id: 7, name: "Code Studio", category: "produtividade", rating: 4.8, reviews: "31k", price: "9.99€", icon: "💻", color: "bg-indigo-100", textColor: "text-indigo-600", description: "Escreve código em qualquer lugar com sintaxe." },
+            { id: 8, name: "Space Out", category: "jogos", rating: 4.4, reviews: "50k", price: "Grátis", icon: "🚀", color: "bg-cyan-100", textColor: "text-cyan-600", description: "Exploração espacial e combate tático." },
+        ];
+
+        const appGrid = document.getElementById('appGrid');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+
+        function renderApps(filteredApps) {
+            appGrid.innerHTML = '';
+            
+            if (filteredApps.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+
+            filteredApps.forEach(app => {
+                const card = document.createElement('div');
+                card.className = 'app-card bg-white p-6 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl';
+                card.innerHTML = `
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-16 h-16 ${app.color} flex items-center justify-center text-3xl rounded-2xl shadow-inner">
+                            ${app.icon}
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-gray-900 text-lg leading-tight">${app.name}</h3>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider">${app.category}</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-2 h-10">
+                        ${app.description}
+                    </p>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-1 text-yellow-500 text-sm">
+                            <i class="fas fa-star"></i>
+                            <span class="font-bold text-gray-700">${app.rating}</span>
+                            <span class="text-gray-400 text-xs">(${app.reviews})</span>
+                        </div>
+                        <span class="font-bold text-indigo-600">${app.price}</span>
+                    </div>
+                    <button onclick="handleDownload('${app.name}')" class="w-full bg-gray-50 text-indigo-600 font-semibold py-3 rounded-2xl hover:bg-indigo-600 hover:text-white transition-colors duration-300 flex items-center justify-center gap-2">
+                        <i class="fas fa-download text-sm"></i> Obter
+                    </button>
+                `;
+                appGrid.appendChild(card);
+            });
+        }
+
+        function filterCategory(category) {
+            // Update buttons UI
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-gray-600', 'border-gray-200');
+            });
+            event.target.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+            event.target.classList.remove('bg-white', 'text-gray-600', 'border-gray-200');
+
+            if (category === 'todos') {
+                renderApps(apps);
+            } else {
+                const filtered = apps.filter(app => app.category === category);
+                renderApps(filtered);
+            }
+        }
+
+        function handleDownload(appName) {
+            const btn = event.currentTarget;
+            const originalContent = btn.innerHTML;
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> A preparar...';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> Concluído';
+                btn.classList.remove('text-indigo-600');
+                btn.classList.add('bg-green-500', 'text-white');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.add('text-indigo-600');
+                    btn.classList.remove('bg-green-500', 'text-white');
+                    btn.disabled = false;
+                }, 2000);
+            }, 1500);
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = apps.filter(app => 
+                app.name.toLowerCase().includes(term) || 
+                app.description.toLowerCase().includes(term)
+            );
+            renderApps(filtered);
+        });
+
+        // Inicializar com todas as apps
+        window.onload = () => renderApps(apps);
+    </script>
+</body>
+</html>
